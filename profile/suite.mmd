@@ -6,10 +6,8 @@ flowchart TB
   subgraph suite["runs on gojira"]
     kobo -->|builds| agent["agent<br/>(daedalus)"]
     agent -->|remembers| techne
-    agent -->|calls models| litellm["litellm-deploy"]
-    agent -->|calls tools| liminal
-    liminal -->|asks what an agent may do| bab
-    liminal -->|fetches credentials| cabal
+    agent -->|calls tools and models| agentgateway
+    agentgateway -->|checks each call with| bab
     cabal -->|routes tasks between agents| agent
   end
   kobo -.->|deploys each agent through| gojira
